@@ -1,0 +1,21 @@
+{% extends 'appointments/base.html' %}
+
+{% block content %}
+<h2>Cancel Appointment</h2>
+
+<p>Are you sure you want to cancel this appointment?</p>
+
+<p>Doctor: {{ appointment.slot.doctor.name }}</p>
+<p>Date: {{ appointment.slot.date }}</p>
+<p>Time: {{ appointment.slot.start_time }} - {{ appointment.slot.end_time }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, cancel this appointment</button>
+</form>
+
+<p>
+    <a href="{% url 'my_appointments' %}">No, go back</a>
+</p>
+
+{% endblock %}

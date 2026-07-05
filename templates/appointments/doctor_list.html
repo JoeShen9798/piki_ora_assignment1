@@ -1,0 +1,17 @@
+{% extends 'appointments/base.html' %}
+
+{% block content %}
+<h2>Doctors</h2>
+
+{% for doctor in doctors %}
+    <div>
+        <h3>{{ doctor.name }}</h3>
+        <p>Specialty: {{ doctor.specialty }}</p>
+        <p>{{ doctor.description }}</p>
+    </div>
+    <hr>
+{% empty %}
+    <p>No doctors available.</p>
+{% endfor %}
+
+{% endblock %}

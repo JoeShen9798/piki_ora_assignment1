@@ -1,0 +1,16 @@
+{% extends 'appointments/base.html' %}
+
+{% block content %}
+<h2>Doctor Form</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+
+<p>
+    <a href="{% url 'admin_doctors' %}">Back to doctors</a>
+</p>
+
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'appointments/base.html' %}
+
+{% block content %}
+<h2>My Appointments</h2>
+
+{% for appointment in appointments %}
+    <div>
+        <p>Doctor: {{ appointment.slot.doctor.name }}</p>
+        <p>Date: {{ appointment.slot.date }}</p>
+        <p>Time: {{ appointment.slot.start_time }} - {{ appointment.slot.end_time }}</p>
+        <p>Status: {{ appointment.status }}</p>
+
+        <p>
+            <a href="{% url 'edit_appointment' appointment.id %}">Edit</a> |
+            <a href="{% url 'cancel_appointment' appointment.id %}">Cancel</a>
+        </p>
+    </div>
+    <hr>
+{% empty %}
+    <p>You do not have any appointments.</p>
+{% endfor %}
+
+{% endblock %}

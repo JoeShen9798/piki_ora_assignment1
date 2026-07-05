@@ -1,0 +1,16 @@
+{% extends 'appointments/base.html' %}
+
+{% block content %}
+<h2>Appointment Slot Form</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+
+<p>
+    <a href="{% url 'admin_slots' %}">Back to slots</a>
+</p>
+
+{% endblock %}

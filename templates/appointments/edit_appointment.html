@@ -1,0 +1,32 @@
+{% extends 'appointments/base.html' %}
+
+{% block content %}
+<h2>Edit Appointment</h2>
+
+<p>Current appointment:</p>
+<p>Doctor: {{ appointment.slot.doctor.name }}</p>
+<p>Date: {{ appointment.slot.date }}</p>
+<p>Time: {{ appointment.slot.start_time }} - {{ appointment.slot.end_time }}</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>
+        <label>Select new appointment slot:</label>
+        <select name="slot">
+            {% for slot in available_slots %}
+                <option value="{{ slot.id }}">
+                    {{ slot.doctor.name }} - {{ slot.date }} {{ slot.start_time }} to {{ slot.end_time }}
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+
+    <button type="submit">Update Appointment</button>
+</form>
+
+<p>
+    <a href="{% url 'my_appointments' %}">Back to my appointments</a>
+</p>
+
+{% endblock %}

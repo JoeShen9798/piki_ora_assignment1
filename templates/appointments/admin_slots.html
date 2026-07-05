@@ -1,0 +1,31 @@
+{% extends 'appointments/base.html' %}
+
+{% block content %}
+<h2>Manage Appointment Slots</h2>
+
+<p>
+    <a href="{% url 'admin_add_slot' %}">Add New Slot</a>
+</p>
+
+{% for slot in slots %}
+    <div>
+        <p>Doctor: {{ slot.doctor.name }}</p>
+        <p>Date: {{ slot.date }}</p>
+        <p>Time: {{ slot.start_time }} - {{ slot.end_time }}</p>
+        <p>Booked: {{ slot.is_booked }}</p>
+
+        <p>
+            <a href="{% url 'admin_edit_slot' slot.id %}">Edit</a> |
+            <a href="{% url 'admin_delete_slot' slot.id %}">Delete</a>
+        </p>
+    </div>
+    <hr>
+{% empty %}
+    <p>No appointment slots found.</p>
+{% endfor %}
+
+<p>
+    <a href="{% url 'admin_dashboard' %}">Back to dashboard</a>
+</p>
+
+{% endblock %}

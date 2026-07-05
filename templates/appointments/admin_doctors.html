@@ -1,0 +1,30 @@
+{% extends 'appointments/base.html' %}
+
+{% block content %}
+<h2>Manage Doctors</h2>
+
+<p>
+    <a href="{% url 'admin_add_doctor' %}">Add New Doctor</a>
+</p>
+
+{% for doctor in doctors %}
+    <div>
+        <h3>{{ doctor.name }}</h3>
+        <p>Specialty: {{ doctor.specialty }}</p>
+        <p>{{ doctor.description }}</p>
+
+        <p>
+            <a href="{% url 'admin_edit_doctor' doctor.id %}">Edit</a> |
+            <a href="{% url 'admin_delete_doctor' doctor.id %}">Delete</a>
+        </p>
+    </div>
+    <hr>
+{% empty %}
+    <p>No doctors found.</p>
+{% endfor %}
+
+<p>
+    <a href="{% url 'admin_dashboard' %}">Back to dashboard</a>
+</p>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'appointments/base.html' %}
+
+{% block content %}
+<h2>Manage Users</h2>
+
+{% for user_account in users %}
+    <div>
+        <p>Username: {{ user_account.username }}</p>
+        <p>Email: {{ user_account.email }}</p>
+        <p>Staff: {{ user_account.is_staff }}</p>
+
+        {% if user_account != user %}
+            <p>
+                <a href="{% url 'admin_delete_user' user_account.id %}">Delete User</a>
+            </p>
+        {% else %}
+            <p>This is your current account.</p>
+        {% endif %}
+    </div>
+    <hr>
+{% empty %}
+    <p>No users found.</p>
+{% endfor %}
+
+<p>
+    <a href="{% url 'admin_dashboard' %}">Back to dashboard</a>
+</p>
+
+{% endblock %}

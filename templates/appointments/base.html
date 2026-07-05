@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Piki Ora Medical Centre</title>
+</head>
+<body>
+    <h1>Piki Ora Medical Centre</h1>
+
+    <p>
+        <a href="/">Home</a> |
+        <a href="/doctors/">Doctors</a> |
+        <a href="/slots/">Available Slots</a> |
+
+        {% if user.is_authenticated %}
+            <a href="/my-appointments/">My Appointments</a> |
+
+            {% if user.is_staff %}
+                <a href="/dashboard/">Admin Dashboard</a> |
+            {% endif %}
+
+            Hello, {{ user.username }} |
+            <a href="/logout/">Logout</a>
+        {% else %}
+            <a href="/register/">Register</a> |
+            <a href="/login/">Login</a>
+        {% endif %}
+    </p>
+
+    <hr>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+</body>
+</html>

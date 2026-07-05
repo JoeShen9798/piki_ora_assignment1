@@ -1,0 +1,21 @@
+{% extends 'appointments/base.html' %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<p>This is the custom administrator dashboard for Piki Ora Medical Centre.</p>
+
+<ul>
+    <li><a href="{% url 'admin_doctors' %}">Manage Doctors</a></li>
+    <li><a href="{% url 'admin_slots' %}">Manage Appointment Slots</a></li>
+    <li><a href="{% url 'admin_appointments' %}">Manage Appointments</a></li>
+    <li><a href="{% url 'admin_users' %}">Manage Users</a></li>
+</ul>
+
+<h3>System Summary</h3>
+
+<p>Total doctors: {{ doctors.count }}</p>
+<p>Total appointment slots: {{ slots.count }}</p>
+<p>Total appointments: {{ appointments.count }}</p>
+
+{% endblock %}

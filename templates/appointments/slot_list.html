@@ -1,0 +1,27 @@
+{% extends 'appointments/base.html' %}
+
+{% block content %}
+<h2>Available Appointment Slots</h2>
+
+{% for slot in slots %}
+    <div>
+        <p>Doctor: {{ slot.doctor.name }}</p>
+        <p>Date: {{ slot.date }}</p>
+        <p>Time: {{ slot.start_time }} - {{ slot.end_time }}</p>
+
+        {% if user.is_authenticated %}
+            <p>
+                <a href="{% url 'book_appointment' slot.id %}">Book this appointment</a>
+            </p>
+        {% else %}
+            <p>
+                Please <a href="{% url 'login' %}">login</a> to book this appointment.
+            </p>
+        {% endif %}
+    </div>
+    <hr>
+{% empty %}
+    <p>No appointment slots available.</p>
+{% endfor %}
+
+{% endblock %}
